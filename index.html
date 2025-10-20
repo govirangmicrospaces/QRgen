@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - Professional Text-to-QR Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Working QRCode.js Library CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <link rel="manifest" href="manifest.json">
+    <!-- Add favicon to prevent 404 -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234B7BFF'><rect x='3' y='3' width='18' height='18' rx='2'/><rect x='7' y='7' width='3' height='3' fill='white'/><rect x='14' y='7' width='3' height='3' fill='white'/><rect x='7' y='14' width='3' height='3' fill='white'/><rect x='14' y='14' width='3' height='3' fill='white'/></svg>">
+</head>
+<body class="light-theme">
+    <!-- Header -->
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">QR Code Generator</h1>
+            <div class="header__actions">
+                <button class="theme-toggle" aria-label="Toggle dark/light theme">
+                    <svg class="icon__feather theme-toggle__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+                <button class="export-btn" aria-label="Export all QR codes">
+                    <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-15"/>
+                        <path d="M7 10l5 5 5-5"/>
+                        <path d="M12 15V3"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Faceted Navigation -->
+        <aside class="facets">
+            <div class="facets__header">
+                <h2 class="facets__title">Filter Options</h2>
+                <button class="facets__reset" aria-label="Clear all filters">
+                    <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                    </svg>
+                    Clear All
+                </button>
+            </div>
+
+            <!-- QR Type Filter -->
+            <div class="facet-group">
+                <h3 class="facet-group__title">
+                    <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <rect x="7" y="8" width="10" height="8"/>
+                    </svg>
+                    QR Type
+                </h3>
+                <div class="facet-options">
+                    <label class="facet-option">
+                        <input type="checkbox" name="qr-type" value="text" checked>
+                        <span class="facet-option__label">Plain Text</span>
+                        <span class="facet-option__count" id="count-text">(0)</span>
+                    </label>
+                    <label class="facet-option">
+                        <input type="checkbox" name="qr-type" value="url" checked>
+                        <span class="facet-option__label">URL</span>
+                        <span class="facet-option__count" id="count-url">(0)</span>
+                    </label>
+                    <label class="facet-option">
+                        <input type="checkbox" name="qr-type" value="email" checked>
+                        <span class="facet-option__label">Email</span>
+                        <span class="facet-option__count" id="count-email">(0)</span>
+                    </label>
+                    <label class="facet-option">
+                        <input type="checkbox" name="qr-type" value="phone" checked>
+                        <span class="facet-option__label">Phone</span>
+                        <span class="facet-option__count" id="count-phone">(0)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Error Correction Filter -->
+            <div class="facet-group">
+                <h3 class="facet-group__title">
+                    <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <path d="M22 4L12 14.01l-3-3"/>
+                    </svg>
+                    Error Correction
+                </h3>
+                <div class="facet-options">
+                    <label class="facet-option">
+                        <input type="radio" name="error-correction" value="L" checked>
+                        <span class="facet-option__label">Low (7%)</span>
+                    </label>
+                    <label class="facet-option">
+                        <input type="radio" name="error-correction" value="M">
+                        <span class="facet-option__label">Medium (15%)</span>
+                    </label>
+                    <label class="facet-option">
+                        <input type="radio" name="error-correction" value="Q">
+                        <span class="facet-option__label">High (25%)</span>
+                    </label>
+                    <label class="facet-option">
+                        <input type="radio" name="error-correction" value="H">
+                        <span class="facet-option__label">Highest (30%)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Size Filter -->
+            <div class="facet-group">
+                <h3 class="facet-group__title">
+                    <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 1 2-2v-4M9 3H5a2 2 0 0 1-2 2v4"/>
+                    </svg>
+                    Size
+                </h3>
+                <div class="facet-options">
+                    <label class="facet-option">
+                        <input type="radio" name="size" value="200">
+                        <span class="facet-option__label">Small (200px)</span>
+                    </label>
+                    <label class="facet-option">
+                        <input type="radio" name="size" value="400" checked>
+                        <span class="facet-option__label">Medium (400px)</span>
+                    </label>
+                    <label class="facet-option">
+                        <input type="radio" name="size" value="600">
+                        <span class="facet-option__label">Large (600px)</span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="content">
+            <!-- QR Type Selector -->
+            <div class="type-selector">
+                <h2 class="type-selector__title">Choose QR Code Type</h2>
+                <div class="type-tabs">
+                    <button class="type-tab active" data-type="text">
+                        <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                        </svg>
+                        Text
+                    </button>
+                    <button class="type-tab" data-type="url">
+                        <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        URL
+                    </button>
+                    <button class="type-tab" data-type="email">
+                        <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <path d="M22 6l-10 7L2 6"/>
+                        </svg>
+                        Email
+                    </button>
+                    <button class="type-tab" data-type="phone">
+                        <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        Phone
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input Forms -->
+            <div class="input-section">
+                <!-- Text Form -->
+                <form class="qr-form" id="text-form" aria-label="Text QR Code generation form">
+                    <div class="form-group">
+                        <label for="text-input" class="form-label">
+                            <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            </svg>
+                            Enter your text
+                        </label>
+                        <textarea 
+                            id="text-input" 
+                            class="form-input" 
+                            placeholder="Enter text to generate QR code..."
+                            rows="4"
+                            maxlength="2000"
+                            required
+                        ></textarea>
+                        <div class="form-help">
+                            <span class="character-count" id="text-count">0/2000 characters</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary">
+                        <svg class="icon__feather btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        </svg>
+                        Generate Text QR Code
+                    </button>
+                </form>
+
+                <!-- URL Form -->
+                <form class="qr-form hidden" id="url-form" aria-label="URL QR Code generation form">
+                    <div class="form-group">
+                        <label for="url-input" class="form-label">
+                            <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            </svg>
+                            Website URL
+                        </label>
+                        <input 
+                            type="url" 
+                            id="url-input" 
+                            class="form-input" 
+                            placeholder="https://example.com"
+                            required
+                        />
+                        <div class="form-help">
+                            <span class="help-text">Include https:// for proper link functionality</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary">
+                        <svg class="icon__feather btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                        </svg>
+                        Generate URL QR Code
+                    </button>
+                </form>
+
+                <!-- Email Form -->
+                <form class="qr-form hidden" id="email-form" aria-label="Email QR Code generation form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email-to" class="form-label">Email Address</label>
+                            <input type="email" id="email-to" class="form-input" placeholder="contact@example.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="email-subject" class="form-label">Subject (Optional)</label>
+                            <input type="text" id="email-subject" class="form-input" placeholder="Inquiry about..." />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email-body" class="form-label">Message (Optional)</label>
+                        <textarea id="email-body" class="form-input" rows="3" placeholder="Hello, I would like to..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary">
+                        <svg class="icon__feather btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        </svg>
+                        Generate Email QR Code
+                    </button>
+                </form>
+
+                <!-- Phone Form -->
+                <form class="qr-form hidden" id="phone-form" aria-label="Phone QR Code generation form">
+                    <div class="form-group">
+                        <label for="phone-input" class="form-label">
+                            <svg class="icon__feather" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            Phone Number
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="phone-input" 
+                            class="form-input" 
+                            placeholder="+1-234-567-8900"
+                            required
+                        />
+                        <div class="form-help">
+                            <span class="help-text">Include country code for international numbers</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary">
+                        <svg class="icon__feather btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        Generate Phone QR Code
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Grid -->
+            <div class="results">
+                <div class="results__header">
+                    <h2 class="results__title">Generated QR Codes</h2>
+                    <div class="results__actions">
+                        <span class="results__count" id="results-count">0 results</span>
+                        <button class="btn btn--secondary" id="clear-all-btn">
+                            <svg class="icon__feather" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                            </svg>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-grid" id="qr-grid">
+                    <!-- QR Code cards will be inserted here -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <svg class="empty-state__icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <rect x="7" y="7" width="3" height="3"/>
+                        <rect x="14" y="7" width="3" height="3"/>
+                        <rect x="7" y="14" width="3" height="3"/>
+                        <rect x="14" y="14" width="3" height="3"/>
+                    </svg>
+                    <h3 class="empty-state__title">No QR codes generated yet</h3>
+                    <p class="empty-state__message">Choose a type above and create your first QR code.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay" aria-hidden="true">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Generating QR code...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
